@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dad3f8;
+}
+
+::selection {
+  background: #6d50e2;
+  color: #fff;
+}
+
+.container {
+  max-width: 950px;
+  width: 100%;
+  padding: 40px;
+  background: #fff;
+  margin: 0 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+
+  & .topic {
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  & .content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    & .list {
+      display: flex;
+      flex-direction: column;
+      width: 20%;
+      margin-right: 50px;
+      position: relative;
+
+      & .tab-btn {
+        height: 60px;
+        font-size: 22px;
+        font-weight: 500;
+        background: none;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+        padding-left: 25px;
+        transition: all 0.5s ease;
+        color: #333;
+        z-index: 12;
+        display: flex;
+        align-items: center;
+
+        & i {
+          margin-right: 12px;
+          width: 28px;
+          text-align: center;
+        }
+
+        &.active {
+          color: #fff;
+        }
+
+        &:hover:not(.active) {
+          color: #6d50e2;
+        }
+      }
+
+      & .slider {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 60px;
+        width: 100%;
+        border-radius: 12px;
+        background: #6d50e2;
+        transition: all 0.4s ease;
+        z-index: 1;
+      }
+    }
+
+    & .text-content {
+      width: 80%;
+
+      & .text-pane {
+        display: none;
+
+        &.active {
+          display: block;
+        }
+
+        & .title {
+          font-size: 25px;
+          margin-bottom: 10px;
+          font-weight: 500;
+        }
+
+        & p {
+          text-align: justify;
+          line-height: 1.6;
+          color: #555;
+        }
+      }
+    }
+  }
+}
